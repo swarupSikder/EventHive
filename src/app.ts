@@ -1,6 +1,8 @@
 import express, { Application, Request, Response } from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import logger from './utils/logger.utils';
+import globalErrorHandler from "./middleware/error.middleware";
 
 const app: Application = express();
 const corsOptions = {
@@ -13,14 +15,12 @@ app.use(cookieParser());
 app.use(express.json());
 app.use(express.text());
 app.use(express.urlencoded({ extended: true }));
-// app.use(logger);
+app.use(logger);
 
 //-------------//
 //  All Routes //
 //-------------//
-// app.use("/api/v1/users", userRoute);
-// app.use("/api/v1/profiles", profileRoute);
-// app.use("/api/v1/auth", authRoute);
+app.use("/api/v1/auth/signup", userRoute);
 
 app.get('/', (req: Request, res: Response) => {
     res.status(200).json({
@@ -31,7 +31,7 @@ app.get('/', (req: Request, res: Response) => {
 })
 
 // Global Error Handling Middleware
-// app.use(globalErrorHandler);
+app.use(globalErrorHandler);
 
 
 

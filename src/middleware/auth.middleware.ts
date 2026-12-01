@@ -1,8 +1,8 @@
 import { NextFunction, Request, Response } from "express";
 import jwt, { JwtPayload } from "jsonwebtoken";
-import config from "../../config";
-import { pool } from "../../db";
-import { Role } from "../types/role.type";
+import { Role } from '../utils/role.type';
+import { pool } from "../config/db";
+import config from "../config/env";
 
 const auth = (...roles: Role[]) => {
     console.log(roles);
