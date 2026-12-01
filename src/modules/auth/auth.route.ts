@@ -9,6 +9,6 @@ const router = Router();
 //  AUTH ROUTE  //
 //--------------//
 //-/api/v1/auth/
-router.post("/", auth(USER_ROLE.attendee, USER_ROLE.organizer), userController.signupUser);
+router.post("/signup", userController.signupUser);
 
 export const authRoute = router;
