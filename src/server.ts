@@ -1,11 +1,13 @@
-const express = require('express');
-const app = express()
-const port = 3000
+import app from "./app";
+import { initDB } from "./config/db";
+import config from "./config/env";
 
-app.get('/', (req, res) => {
-res.send('Hello World!')
-})
+const main = async () => {
+    initDB();
 
-app.listen(port, () => {
-console.log(`Example app listening on port ${port}`)
-})
+    app.listen(config.port, () => {
+        console.log(`Server is running at ${config.port} Port...`)
+    })
+}
+
+main();
