@@ -3,10 +3,11 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import logger from './utils/logger.utils';
 import globalErrorHandler from "./middleware/error.middleware";
+import { authRoute } from "./modules/auth/auth.route";
 
 const app: Application = express();
 const corsOptions = {
-    origin: ["http://localhost:3000"],
+    origin: ["http://localhost:4000"],
     optionsSuccessStatus: 200,
 }
 
@@ -20,7 +21,7 @@ app.use(logger);
 //-------------//
 //  All Routes //
 //-------------//
-app.use("/api/v1/auth/signup", userRoute);
+app.use("/api/v1/auth/", authRoute);
 
 app.get('/', (req: Request, res: Response) => {
     res.status(200).json({

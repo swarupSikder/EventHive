@@ -5,10 +5,10 @@ import { userController } from "./auth.controller";
 
 const router = Router();
 
-//------------------//
-//  USER SUB-ROUTE  //
-//------------------//
+//--------------//
+//  AUTH ROUTE  //
+//--------------//
 //-/api/v1/auth/
 router.post("/", auth(USER_ROLE.attendee, USER_ROLE.organizer), userController.signupUser);
 
-export const userRoute = router;
+export const authRoute = router;

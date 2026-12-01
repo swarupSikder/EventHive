@@ -5,7 +5,7 @@ import { pool } from "../config/db";
 import config from "../config/env";
 
 const auth = (...roles: Role[]) => {
-    console.log(roles);
+    //console.log(roles);
 
     return async (req: Request, res: Response, next: NextFunction) => {
         try {
