@@ -4,6 +4,7 @@ import cookieParser from "cookie-parser";
 import logger from './utils/logger.utils';
 import globalErrorHandler from "./middleware/error.middleware";
 import { authRoute } from "./modules/auth/auth.route";
+import { eventRouter } from './modules/event/event.route';
 
 const app: Application = express();
 const corsOptions = {
@@ -22,18 +23,17 @@ app.use(logger);
 //  All Routes //
 //-------------//
 app.use("/api/v1/auth/", authRoute);
+app.use("/api/v1/events/", eventRouter);
 
-app.get('/', (req: Request, res: Response) => {
-    res.status(200).json({
-        success: true,
-        message: "This is root route",
-        author: "EventHive",
-    });
-})
+// app.get('/', (req: Request, res: Response) => {
+//     res.status(200).json({
+//         success: true,
+//         message: "This is root route",
+//         author: "EventHive",
+//     });
+// })
 
 // Global Error Handling Middleware
 app.use(globalErrorHandler);
-
-
 
 export default app;

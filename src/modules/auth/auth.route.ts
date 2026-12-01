@@ -1,6 +1,4 @@
 import { Router } from "express";
-import auth from "../../middleware/auth.middleware";
-import { USER_ROLE } from "../../utils/role.type";
 import { authController } from "./auth.controller";
 
 const router = Router();
