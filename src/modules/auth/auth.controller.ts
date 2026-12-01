@@ -1,9 +1,9 @@
 import { Request, Response } from "express";
-import { userService } from "./auth.service";
+import { authService } from "./auth.service";
 
 const signupUser = async (req: Request, res: Response) => {
     try {
-        const result = await userService.createUserIntoDB(req.body);
+        const result = await authService.createUserIntoDB(req.body);
 
         res.status(201).json({
             success: true,
@@ -39,6 +39,53 @@ const signupUser = async (req: Request, res: Response) => {
     }
 };
 
-export const userController = {
-    signupUser
+
+const loginUser = async (req: Request, res: Response) => {
+    try {
+        const result = await authService.loginUserIntoDB(req.body);
+        const { refreshToken, ...responseData } = result;
+
+        res.cookie("refreshToken", refreshToken, {
+            secure: process.env.NODE_ENV === "production",
+            httpOnly: true,
+            sameSite: "lax",
+            maxAge: 10 * 24 * 60 * 60 * 1000,
+            path: "/",
+        });
+
+        res.status(200).json({
+            success: true,
+            message: "Login successful",
+            data: responseData
+        });
+
+    } catch (err: unknown) {
+
+        if (
+            err instanceof Error &&
+            "statusCode" in err
+        ) {
+            const statusCode = err.statusCode;
+
+            if (statusCode === 400 || statusCode === 401) {
+                res.status(statusCode).json({
+                    success: false,
+                    message: err.message
+                });
+                return;
+            }
+        }
+
+        res.status(500).json({
+            success: false,
+            message: err instanceof Error
+                ? err.message
+                : "Internal Server Error"
+        });
+    }
+};
+
+export const authController = {
+    signupUser,
+    loginUser
 }

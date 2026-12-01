@@ -1,7 +1,7 @@
 import { Router } from "express";
 import auth from "../../middleware/auth.middleware";
 import { USER_ROLE } from "../../utils/role.type";
-import { userController } from "./auth.controller";
+import { authController } from "./auth.controller";
 
 const router = Router();
 
@@ -9,6 +9,7 @@ const router = Router();
 //  AUTH ROUTE  //
 //--------------//
 //-/api/v1/auth/
-router.post("/signup", userController.signupUser);
+router.post("/signup", authController.signupUser);
+router.post("/login", authController.loginUser);
 
 export const authRoute = router;
