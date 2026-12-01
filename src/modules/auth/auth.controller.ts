@@ -1,6 +1,9 @@
 import { Request, Response } from "express";
 import { authService } from "./auth.service";
 
+//-----------//
+//  SIGN UP  //
+//-----------//
 const signupUser = async (req: Request, res: Response) => {
     try {
         const result = await authService.createUserIntoDB(req.body);
@@ -40,6 +43,10 @@ const signupUser = async (req: Request, res: Response) => {
 };
 
 
+
+//----------//
+//  LOG IN  //
+//----------//
 const loginUser = async (req: Request, res: Response) => {
     try {
         const result = await authService.loginUserIntoDB(req.body);
@@ -61,10 +68,7 @@ const loginUser = async (req: Request, res: Response) => {
 
     } catch (err: unknown) {
 
-        if (
-            err instanceof Error &&
-            "statusCode" in err
-        ) {
+        if (err instanceof Error && "statusCode" in err) {
             const statusCode = err.statusCode;
 
             if (statusCode === 400 || statusCode === 401) {
