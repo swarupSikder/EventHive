@@ -1,10 +1,11 @@
+
 import { Request, Response } from "express";
 import { eventService } from "./event.service";
 
 const createEvent = async (req: Request, res: Response) => {
     try {
+        // 1. Authentication check
         const organizerId = req.user?.id;
-        console.log(req.user);
 
         if (!organizerId) {
             res.status(401).json({
@@ -14,6 +15,16 @@ const createEvent = async (req: Request, res: Response) => {
             return;
         }
 
+        // 2. Authorization check
+        if (req.user?.role !== "organizer") {
+            res.status(403).json({
+                success: false,
+                message: "Forbidden: Only organizers can create events"
+            });
+            return;
+        }
+
+        // 3. Extract event information
         const {
             title,
             description,
@@ -24,19 +35,18 @@ const createEvent = async (req: Request, res: Response) => {
             price
         } = req.body;
 
-        // Validation
+        // 4. Validation
         if (
-            !title ||
-            !description ||
-            !category ||
-            !date ||
-            !location ||
-            total_seats === undefined ||
-            price === undefined ||
-            !Number.isInteger(Number(total_seats)) ||
-            Number(total_seats) <= 0 ||
-            !Number.isFinite(Number(price)) ||
-            Number(price) < 0 ||
+            typeof title !== "string" || !title.trim() ||
+            typeof description !== "string" || !description.trim() ||
+            typeof category !== "string" || !category.trim() ||
+            typeof location !== "string" || !location.trim() ||
+            typeof date !== "string" ||
+            !Number.isInteger(total_seats) ||
+            total_seats <= 0 ||
+            typeof price !== "number" ||
+            !Number.isFinite(price) ||
+            price < 0 ||
             isNaN(Date.parse(date))
         ) {
             res.status(400).json({
@@ -46,6 +56,7 @@ const createEvent = async (req: Request, res: Response) => {
             return;
         }
 
+        // 5. Create event
         const result = await eventService.createEventIntoDB(
             req.body,
             organizerId
@@ -69,4 +80,4 @@ const createEvent = async (req: Request, res: Response) => {
 
 export const eventController = {
     createEvent
-}
+};
