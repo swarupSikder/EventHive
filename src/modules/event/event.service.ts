@@ -41,6 +41,29 @@ const createEventIntoDB = async (payLoad: IEvent, organizerId: number) => {
     return result;
 };
 
+
+const getAllEventsFromDB = async (search?: string) => {
+    let query = `
+        SELECT * FROM events
+    `;
+
+    const values: string[] = [];
+
+    if (search) {
+        query += `
+            WHERE title ILIKE $1 OR description ILIKE $1
+        `;
+        values.push(`%${search}%`);
+    }
+
+    query += ` ORDER BY created_at DESC`;
+
+    const result = await pool.query(query, values);
+
+    return result;
+};
+
 export const eventService = {
-    createEventIntoDB
+    createEventIntoDB,
+    getAllEventsFromDB
 }

@@ -2,6 +2,9 @@
 import { Request, Response } from "express";
 import { eventService } from "./event.service";
 
+//--------------------//
+//  CREATE NEW EVENT  //
+//--------------------//
 const createEvent = async (req: Request, res: Response) => {
     try {
         // 1. Authentication check
@@ -78,6 +81,36 @@ const createEvent = async (req: Request, res: Response) => {
     }
 };
 
+
+//-------------------//
+//  SHOW ALL EVENTS  //
+//-------------------//
+const getAllEvents = async (req: Request, res: Response) => {
+    try {
+        const search = req.query.search as string | undefined;
+
+        const result = await eventService.getAllEventsFromDB(search);
+
+        res.status(200).json({
+            success: true,
+            message: "Events retrieved successfully",
+            data: result.rows,
+        });
+
+    } catch (err: unknown) {
+        const errorMessage = err instanceof Error
+            ? err.message
+            : "Something went wrong";
+
+        res.status(500).json({
+            success: false,
+            message: errorMessage,
+        });
+    }
+};
+
+
 export const eventController = {
-    createEvent
+    createEvent,
+    getAllEvents
 };
