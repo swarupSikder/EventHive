@@ -1,6 +1,7 @@
 
 import { Request, Response } from "express";
 import { eventService } from "./event.service";
+import { IEvent } from "./event.interface";
 
 //--------------------//
 //  CREATE NEW EVENT  //
@@ -113,7 +114,6 @@ const getAllEvents = async (req: Request, res: Response) => {
 //--------------------//
 //  SHOW EVENT by ID  //
 //--------------------//
-
 const getEventById = async (req: Request, res: Response) => {
     try {
         const { id } = req.params;
@@ -155,8 +155,59 @@ const getEventById = async (req: Request, res: Response) => {
 };
 
 
+//----------------------//
+//  UPDATE EVENT by ID  //
+//----------------------//
+
+const updateEventById = async (req: Request, res: Response) => {
+    try {
+        const { id } = req.params;
+
+        // Validate ID
+        if (!/^\d+$/.test(id as string)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid event ID",
+            });
+        }
+
+        // 1. Authentication check
+        const organizerId = req.user?.id;
+
+        if (!organizerId) {
+            res.status(401).json({
+                success: false,
+                message: "Unauthorized: Invalid or missing token"
+            });
+            return;
+        }
+
+        const result = await eventService.updateEventIntoDB(
+            req.body,
+            id as string,
+            organizerId
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: "Event updated successfully",
+            data: result.rows[0],
+        });
+
+    } catch (err: unknown) {
+        const error = err as Error & { statusCode?: number };
+
+        return res.status(error.statusCode || 500).json({
+            success: false,
+            message: error.message || "Something went wrong",
+        });
+    }
+};
+
+
 export const eventController = {
     createEvent,
     getAllEvents,
-    getEventById
+    getEventById,
+    updateEventById
 };

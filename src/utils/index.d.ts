@@ -5,10 +5,10 @@ declare global {
                 id: number;
                 name: string;
                 email: string;
-                role: string;
+                role: "attendee" | "organizer";
             };
         }
     }
 }
 
-export {};
+export { };
