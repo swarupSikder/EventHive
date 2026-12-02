@@ -110,7 +110,53 @@ const getAllEvents = async (req: Request, res: Response) => {
 };
 
 
+//--------------------//
+//  SHOW EVENT by ID  //
+//--------------------//
+
+const getEventById = async (req: Request, res: Response) => {
+    try {
+        const { id } = req.params;
+
+        // Validate ID
+        if (!/^\d+$/.test(id as string)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid event ID",
+            });
+        }
+
+        const result = await eventService.getEventFromDB(id as string);
+
+        // Check if event exists
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "Event not found",
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Event retrieved successfully",
+            data: result.rows[0],
+        });
+
+    } catch (err: unknown) {
+        const errorMessage = err instanceof Error
+            ? err.message
+            : "Something went wrong";
+
+        res.status(500).json({
+            success: false,
+            message: errorMessage,
+        });
+    }
+};
+
+
 export const eventController = {
     createEvent,
-    getAllEvents
+    getAllEvents,
+    getEventById
 };

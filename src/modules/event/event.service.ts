@@ -63,7 +63,31 @@ const getAllEventsFromDB = async (search?: string) => {
     return result;
 };
 
+
+
+const getEventFromDB = async (id: string) => {
+    const result = await pool.query(
+        `
+        SELECT 
+            e.*,
+            json_build_object(
+                'id', u.id,
+                'name', u.name,
+                'email', u.email
+            ) AS organizer
+        FROM events e
+        JOIN users u ON e.organizer_id = u.id
+        WHERE e.id = $1
+        `,
+        [id]
+    );
+
+    return result;
+};
+
+
 export const eventService = {
     createEventIntoDB,
-    getAllEventsFromDB
+    getAllEventsFromDB,
+    getEventFromDB
 }
