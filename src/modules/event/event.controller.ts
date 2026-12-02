@@ -171,7 +171,7 @@ const updateEventById = async (req: Request, res: Response) => {
             });
         }
 
-        // 1. Authentication check
+        // Authentication check
         const organizerId = req.user?.id;
 
         if (!organizerId) {
@@ -205,9 +205,60 @@ const updateEventById = async (req: Request, res: Response) => {
 };
 
 
+
+//----------------------//
+//  DELETE EVENT by ID  //
+//----------------------//
+const deleteEventById = async (req: Request, res: Response) => {
+    try {
+        const { id } = req.params;
+
+        // Validate ID
+        if (!/^\d+$/.test(id as string)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid event ID",
+            });
+        }
+
+        // Authentication check
+        const organizerId = req.user?.id;
+
+        if (!organizerId) {
+            res.status(401).json({
+                success: false,
+                message: "Unauthorized: Invalid or missing token"
+            });
+            return;
+        }
+
+        await eventService.deleteEventFromDB(
+            id as string,
+            organizerId
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: "Event deleted successfully",
+            data: null,
+        });
+
+    } catch (err: unknown) {
+        const error = err as Error & { statusCode?: number };
+
+        return res.status(error.statusCode || 500).json({
+            success: false,
+            message: error.message || "Something went wrong",
+        });
+    }
+};
+
+
+
 export const eventController = {
     createEvent,
     getAllEvents,
     getEventById,
-    updateEventById
+    updateEventById,
+    deleteEventById
 };

@@ -268,9 +268,87 @@ const updateEventIntoDB = async (
 };
 
 
+
+
+const deleteEventFromDB = async (id: string, organizerId: number) => {
+    const client = await pool.connect();
+
+    try {
+        await client.query("BEGIN");
+
+        // 1. Check event existence and lock the event
+        const eventResult = await client.query(
+            `SELECT * FROM events WHERE id = $1 FOR UPDATE`,
+            [id]
+        );
+
+        if (eventResult.rows.length === 0) {
+            const error = new Error("Event not found") as Error & {
+                statusCode: number;
+            };
+            error.statusCode = 404;
+            throw error;
+        }
+
+        const event = eventResult.rows[0];
+
+        // 2. Check ownership
+        if (Number(event.organizer_id) !== Number(organizerId)) {
+            const error = new Error(
+                "You are not authorized to delete this event"
+            ) as Error & { statusCode: number };
+
+            error.statusCode = 403;
+            throw error;
+        }
+
+        // 3. Check confirmed bookings
+        const bookingResult = await client.query(
+            `
+            SELECT COUNT(*) AS total
+            FROM bookings
+            WHERE event_id = $1
+            AND status = 'confirmed'
+            `,
+            [id]
+        );
+
+        const confirmedBookings = Number(bookingResult.rows[0].total);
+
+        if (confirmedBookings > 0) {
+            const error = new Error(
+                "Cannot delete event because it has confirmed bookings"
+            ) as Error & { statusCode: number };
+
+            error.statusCode = 400;
+            throw error;
+        }
+
+        // 4. Delete event
+        // Cancelled bookings will be deleted through ON DELETE CASCADE
+        await client.query(
+            `DELETE FROM events WHERE id = $1`,
+            [id]
+        );
+
+        await client.query("COMMIT");
+
+        return true;
+
+    } catch (err) {
+        await client.query("ROLLBACK");
+        throw err;
+
+    } finally {
+        client.release();
+    }
+};
+
+
 export const eventService = {
     createEventIntoDB,
     getAllEventsFromDB,
     getEventFromDB,
-    updateEventIntoDB
+    updateEventIntoDB,
+    deleteEventFromDB
 }
