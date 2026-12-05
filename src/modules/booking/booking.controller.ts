@@ -57,6 +57,7 @@ const bookEvent = async (req: Request, res: Response) => {
             req.body,
             req.user?.id,
             total_price,
+            available_seats,
             "confirmed"
         );
 
@@ -65,13 +66,6 @@ const bookEvent = async (req: Request, res: Response) => {
             message: "Tickets booked successfully",
             data: result.rows[0]
         });
-
-        // Update available_seats in EVENT TABLE
-        return await eventService.updateEventIntoDB(
-            {available_seats: available_seats},
-            eventID,
-            eventInfo.rows[0].organizer_id
-        );
 
     } catch (error: unknown) {
         res.status(500).json({
