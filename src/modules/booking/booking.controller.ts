@@ -77,6 +77,43 @@ const bookEvent = async (req: Request, res: Response) => {
     }
 };
 
+
+//---------------------//
+//  GET USER BOOKINGS  //
+//---------------------//
+const getAllBookings = async (req: Request, res: Response) => {
+    try {
+        // Get User ID from Request
+        const userID = req.user?.id;
+
+        // Show All Bookings of Logged-in User
+        const result = await bookingService.getAllBookingsFromDB(userID as number);
+
+        if (result.rowCount === 0) {
+            return res.status(200).json({
+                success: true,
+                message: "Bookings retrieved successfully",
+                data: []
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Bookings retrieved successfully",
+            data: result.rows
+        });
+
+    } catch (error: unknown) {
+        res.status(500).json({
+            success: false,
+            message: error instanceof Error
+                ? error.message
+                : "Internal Server Error"
+        });
+    }
+};
+
 export const bookingController = {
-    bookEvent
+    bookEvent,
+    getAllBookings
 }

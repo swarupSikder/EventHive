@@ -9,5 +9,6 @@ const router = Router();
 //  BOOKING ROUTE  //
 //-----------------//
 router.post("/", auth(USER_ROLE.organizer, USER_ROLE.attendee), bookingController.bookEvent);
+router.get("/", auth(USER_ROLE.organizer, USER_ROLE.attendee), bookingController.getAllBookings);
 
 export const bookingRouter = router;
