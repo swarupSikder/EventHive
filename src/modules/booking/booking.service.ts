@@ -65,7 +65,67 @@ const getAllBookingsFromDB = async (attendee_id: number) => {
 };
 
 
+const getSingleBookingFromDB = async (bookingID: string) => {
+    return await pool.query(
+        `SELECT
+            b.*,
+            e.date
+         FROM bookings b
+         JOIN events e ON b.event_id = e.id
+         WHERE b.id = $1`,
+        [bookingID]
+    );
+};
+
+
+
+const cancelBookingFromDB = async (
+    id: string,
+    event_id: number,
+    tickets_booked: number
+) => {
+
+    const client = await pool.connect();
+
+    try {
+        await client.query("BEGIN");
+
+        // Update booking status
+        const bookingResult = await client.query(
+            `UPDATE bookings
+             SET status = $1,
+                 updated_at = NOW()
+             WHERE id = $2
+             RETURNING *`,
+            ["cancelled", id]
+        );
+
+        // Add cancelled tickets back to available seats
+        await client.query(
+            `UPDATE events
+             SET available_seats = available_seats + $1,
+                 updated_at = NOW()
+             WHERE id = $2`,
+            [tickets_booked, event_id]
+        );
+
+        await client.query("COMMIT");
+
+        return bookingResult;
+
+    } catch (error) {
+        await client.query("ROLLBACK");
+        throw error;
+
+    } finally {
+        client.release();
+    }
+};
+
+
 export const bookingService = {
     bookEventIntoDB,
-    getAllBookingsFromDB
+    getAllBookingsFromDB,
+    getSingleBookingFromDB,
+    cancelBookingFromDB
 }

@@ -10,5 +10,6 @@ const router = Router();
 //-----------------//
 router.post("/", auth(USER_ROLE.organizer, USER_ROLE.attendee), bookingController.bookEvent);
 router.get("/", auth(USER_ROLE.organizer, USER_ROLE.attendee), bookingController.getAllBookings);
+router.patch("/:id/cancel", auth(USER_ROLE.organizer, USER_ROLE.attendee), bookingController.cancelBooking);
 
 export const bookingRouter = router;

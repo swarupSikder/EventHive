@@ -113,7 +113,97 @@ const getAllBookings = async (req: Request, res: Response) => {
     }
 };
 
+
+//------------------//
+//  CANCEL BOOKING  //
+//------------------//
+
+const cancelBooking = async (req: Request, res: Response) => {
+    try {
+        const userID = req.user?.id;
+        const bookingID = req.params.id;
+
+        // Check authentication
+        if (!userID) {
+            return res.status(401).json({
+                success: false,
+                message: "Unauthorized"
+            });
+        }
+
+        // Validate booking ID
+        if (!/^\d+$/.test(bookingID)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid booking ID"
+            });
+        }
+
+        // Find booking (without attendee_id filter)
+        const booking = await bookingService.getSingleBookingFromDB(
+            bookingID
+        );
+
+        // Check booking exists
+        if (booking.rows.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "Booking not found"
+            });
+        }
+
+        const existingBooking = booking.rows[0];
+
+        // Check booking ownership
+        if (Number(existingBooking.attendee_id) !== Number(userID)) {
+            return res.status(403).json({
+                success: false,
+                message: "Forbidden"
+            });
+        }
+
+        // Check booking status
+        if (existingBooking.status === "cancelled") {
+            return res.status(409).json({
+                success: false,
+                message: "Booking already cancelled"
+            });
+        }
+
+        // Check event date
+        if (new Date(existingBooking.date).getTime() <= Date.now()) {
+            return res.status(400).json({
+                success: false,
+                message: "Cannot cancel booking after event has started"
+            });
+        }
+
+        // Cancel booking
+        const result = await bookingService.cancelBookingFromDB(
+            bookingID,
+            existingBooking.event_id,
+            existingBooking.tickets_booked
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: "Booking cancelled successfully",
+            data: result.rows[0]
+        });
+
+    } catch (error: unknown) {
+        return res.status(500).json({
+            success: false,
+            message: error instanceof Error
+                ? error.message
+                : "Internal Server Error"
+        });
+    }
+};
+
+
 export const bookingController = {
     bookEvent,
-    getAllBookings
+    getAllBookings,
+    cancelBooking
 }
