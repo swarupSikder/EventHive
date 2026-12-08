@@ -81,7 +81,7 @@ CREATE DATABASE eventhive_db;
 npm run dev
 ```
 
-Server: `http://localhost:5000`
+Server: `http://localhost:4000`
 
 ## 🌐 API Endpoints
 

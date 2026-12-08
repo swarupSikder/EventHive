@@ -134,7 +134,7 @@ const updateEventIntoDB = async (
             "price",
         ] as const;
 
-        const payload = payLoad as Record<string, unknown>;
+        const payload = payLoad as IEvent;
 
         // Reject unknown fields
         const invalidFields = Object.keys(payload).filter(
