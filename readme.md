@@ -1,0 +1,127 @@
+# EventHive – Event & Ticket Booking Platform
+
+A modular RESTful backend API for managing community events, ticket bookings, seat availability, and role-based event organization.
+
+## 🛠️ Technologies
+
+- Node.js & TypeScript
+- Express.js 5
+- PostgreSQL (pg)
+- bcryptjs
+- JSON Web Token (JWT)
+- dotenv
+- tsx
+
+## ✨ Features
+
+- User registration and login with JWT authentication.
+- Role-based access control (attendee and organizer).
+- Create, view, search, update, and delete events.
+- Book tickets with automatic price calculation.
+- Real-time seat availability management.
+- View personal booking history.
+- Cancel bookings and restore available seats.
+- Event ownership and booking validation.
+- Centralized error handling and parameterized SQL queries.
+
+## 📁 Project Structure
+
+```text
+src/
+├── config/
+├── middleware/
+├── modules/
+│   ├── auth/
+│   ├── event/
+│   └── booking/
+├── utils/
+├── app.ts
+└── server.ts
+
+README.md
+package.json
+tsconfig.json
+```
+
+## ⚙️ Installation & Setup
+
+**1. Clone the repository**
+
+```bash
+git clone <your-repository-url>
+cd eventhive
+```
+
+**2. Install dependencies**
+
+```bash
+npm install
+```
+
+**3. Configure environment variables**
+
+Create a `.env` file:
+
+```env
+PORT=5000
+DATABASE_URL=postgresql://postgres:password@localhost:5432/eventhive_db
+JWT_SECRET=your_jwt_secret
+JWT_EXPIRES_IN=7d
+```
+
+**4. Create PostgreSQL database**
+
+```sql
+CREATE DATABASE eventhive_db;
+```
+
+**5. Run the development server**
+
+```bash
+npm run dev
+```
+
+Server: `http://localhost:5000`
+
+## 🌐 API Endpoints
+
+Base URL: `/api/v1`
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| POST | `/auth/signup` | Public | Register user |
+| POST | `/auth/login` | Public | User login |
+| POST | `/events` | Organizer | Create event |
+| GET | `/events` | Public | Get all events / Search |
+| GET | `/events/:id` | Public | Get event details |
+| PATCH | `/events/:id` | Owner | Update event |
+| DELETE | `/events/:id` | Owner | Delete event |
+| POST | `/bookings` | Authenticated | Book tickets |
+| GET | `/bookings` | Authenticated | Get own bookings |
+| PATCH | `/bookings/:id/cancel` | Booking Owner | Cancel booking |
+
+## 🔐 Authentication
+
+Protected endpoints require a JWT token in the Authorization header.
+
+```http
+Authorization: Bearer <JWT_TOKEN>
+```
+
+Both `attendee` and `organizer` roles are supported with appropriate permissions.
+
+## 🗄️ Database
+
+PostgreSQL database with three relational tables:
+
+- **users** – User information and roles.
+- **events** – Event details and seat availability.
+- **bookings** – Ticket reservations and booking status.
+
+## 👨‍💻 Author
+
+**Swarup Sikder**
+
+EventHive – Assignment 2
+
+*Built with Node.js, TypeScript, Express.js, and PostgreSQL.*
