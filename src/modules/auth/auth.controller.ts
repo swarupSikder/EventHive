@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { authService } from "./auth.service";
+import config from "../../config/env";
 
 //-----------//
 //  SIGN UP  //
@@ -56,7 +57,7 @@ const loginUser = async (req: Request, res: Response) => {
             secure: process.env.NODE_ENV === "production",
             httpOnly: true,
             sameSite: "lax",
-            maxAge: 10 * 24 * 60 * 60 * 1000,
+            maxAge: config.expiry_time,
             path: "/",
         });
 
