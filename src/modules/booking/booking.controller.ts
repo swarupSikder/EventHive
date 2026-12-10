@@ -55,7 +55,7 @@ const bookEvent = async (req: Request, res: Response) => {
         // Book an Event
         const result = await bookingService.bookEventIntoDB(
             req.body,
-            req.user?.id,
+            req.user?.id as number,
             total_price,
             available_seats,
             "confirmed"
@@ -121,7 +121,7 @@ const getAllBookings = async (req: Request, res: Response) => {
 const cancelBooking = async (req: Request, res: Response) => {
     try {
         const userID = req.user?.id;
-        const bookingID = req.params.id;
+        const bookingID = req.params.id as string;
 
         // Check authentication
         if (!userID) {

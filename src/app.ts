@@ -27,13 +27,13 @@ app.use("/api/v1/auth/", authRoute);
 app.use("/api/v1/events/", eventRouter);
 app.use("/api/v1/bookings/", bookingRouter);
 
-// app.get('/', (req: Request, res: Response) => {
-//     res.status(200).json({
-//         success: true,
-//         message: "This is root route",
-//         author: "EventHive",
-//     });
-// })
+app.get('/', (req: Request, res: Response) => {
+    res.status(200).json({
+        success: true,
+        message: "This is Event-Hive root route",
+        author: "EventHive",
+    });
+})
 
 // Global Error Handling Middleware
 app.use(globalErrorHandler);

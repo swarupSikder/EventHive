@@ -63,7 +63,7 @@ const auth = (...roles: Role[]) => {
                 id: decoded.id as number,
                 name: decoded.name as string,
                 email: decoded.email as string,
-                role: decoded.role as string
+                role: decoded.role
             };
 
             // 5. Check role
