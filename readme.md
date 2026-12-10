@@ -125,3 +125,13 @@ PostgreSQL database with three relational tables:
 EventHive – Assignment 2
 
 *Built with Node.js, TypeScript, Express.js, and PostgreSQL.*
+
+
+((JWT))
+JWT Authentication Flow: How do JSON Web Tokens work for stateless authentication, and how do you securely verify them in Express middleware?
+https://drive.google.com/file/d/12lHAH2bBViXkKGYBGxng_05PW4Gd4QjE/view?usp=sharing
+
+
+((RBAC))
+If the event's organizer_id equals req.user.id, return 403 Forbidden (organizers cannot book their own events
+https://drive.google.com/file/d/1zGh2uBG0PbjhgUjyv2-jajV5h7LH3Wwx/view?usp=sharing
