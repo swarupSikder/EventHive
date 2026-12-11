@@ -125,8 +125,87 @@ PostgreSQL database with three relational tables:
 EventHive – Assignment 2
 
 *Built with Node.js, TypeScript, Express.js, and PostgreSQL.*
+✅ Setup Instruction:
+# npm install express
+
+# server.ts >
+>> test run
+const express = require('express');
+const app = express()
+const port = 4000
+
+app.get('/', (req, res) => {
+res.send('Hello World!')
+})
+
+app.listen(port, () => {
+console.log(`Example app listening on port ${port}`)
+})
+
+# npm i --save-dev @types/express
+
+# npm i tsx
+
+# add script line
+
+{
+"dependencies": {
+"express": "^5.3.0",
+"tsx": "^4.23.15"
+},
+"devDependencies": {
+"@types/express": "^5.0.6",
+"typescript": "^7.0.2"
+},
+"allowScripts": {
+"express@5.3.0": true
+},
+"scripts": {
+"dev": "tsx watch ./src/server.ts" <<<<<<<
+}
+}
+
+# npm run dev
+>> setup NEON_DB
+# npm i pg
+# npm i @types/pg
+# npm i bcryptjs
+# npm i jsonwebtoken
+# npm i @types/jsonwebtoken
+>> Global Error Handler
+# npm i cors
+# npm i @types/cors
+# npm i cookie-parser
+# npm i @types/cookie-parser
+
+>> Final Build >>
+# npx tsc
+# npm run build
+# npm start (test run)
+
+>> Vercel Deploy >>
+# vercel login
+# vercel --prod
 
 
+
+
+
+✅ .env.example:
+
+PORT=4000
+DATABASE_URL=postgresql://neondb_owner:npg_oiU7JM8XHYTy@ep-sweet-rain-bivcs6x6.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=false&channel_binding=require
+JWT_SECRET=sdjfsdfgjsdfj8798789sfd
+JWT_REFRESH_SECRET=hghgfhgtytyyttytytytf676ghhg
+JWT_EXPIRY_TIME=604800000
+
+
+
+
+
+✅ GitHub Repo (Public):      https://github.com/swarupSikder/even-hive.git
+✅ Live Deployment (Public):  https://event-hive-xi-eight.vercel.app/
+✅ Interview Video (Public):  
 ((JWT))
 JWT Authentication Flow: How do JSON Web Tokens work for stateless authentication, and how do you securely verify them in Express middleware?
 https://drive.google.com/file/d/12lHAH2bBViXkKGYBGxng_05PW4Gd4QjE/view?usp=sharing
